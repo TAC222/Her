@@ -1,0 +1,99 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+canvas {
+    display: block;
+}
+
+/* Overlays */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.97);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.overlay.visible {
+    display: flex;
+    opacity: 1;
+}
+
+/* Typography */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+}
+
+p {
+    max-width: 700px;
+    line-height: 1.8;
+    color: #444;
+    white-space: pre-line;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* Inputs & Buttons */
+button, input {
+    margin: 15px;
+    padding: 12px 30px;
+    font-size: 1rem;
+}
+
+button {
+    background: #000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+}
+
+input {
+    border: 1px solid #000;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+}
+
+/* Certificate */
+#certificate {
+    background: #fff;
+    padding: 40px;
+    border: 2px solid #000;
+    max-width: 800px;
+}
+
+.signatures {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sig {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-top: 30px;
+}
+
+.official {
+    font-size: 0.9em;
+    color: #555;
+}

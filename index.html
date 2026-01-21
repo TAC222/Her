@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Nossa Jornada</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<canvas id="world"></canvas>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/14/audio_4d1a2c6b61.mp3" type="audio/mpeg">
+</audio>
+
+<!-- START -->
+<div id="start" class="overlay visible">
+    <div>
+        <h1>Nós.</h1>
+        <p>Uma história que se move… como a vida.</p>
+        <button id="startBtn">Começar</button>
+        <p class="hint">Usa ecrã cheio 💙</p>
+    </div>
+</div>
+
+<!-- NAME INPUT -->
+<div id="nameBox" class="overlay">
+    <div>
+        <h1>Antes de continuar…</h1>
+        <p>Escreve o teu nome ✨</p>
+        <input id="nameInput" placeholder="Teu nome aqui">
+        <br>
+        <button id="saveNameBtn">Continuar</button>
+    </div>
+</div>
+
+<!-- QUESTION -->
+<div id="question" class="overlay">
+    <div>
+        <p>
+Não prometo um caminho perfeito.
+Prometo caminhar contigo,
+no teu ritmo e no meu.
+
+De mãos dadas quando for preciso,
+e livres quando for saudável.
+        </p>
+        <h1>Queres namorar comigo?</h1>
+        <button id="yesBtn">Sim, aceito</button>
+        <button class="secondary" id="noBtn">Não</button>
+    </div>
+</div>
+
+<!-- CERTIFICATE -->
+<div id="certificateBox" class="overlay">
+    <div id="certificate">
+        <h1>Certidão de Namoro</h1>
+
+        <p>
+Certifica-se que<br><br>
+<strong>Titos Cuinha</strong> e <strong id="girlName"></strong><br><br>
+decidiram caminhar juntos,
+com amor, respeito e felicidade.
+
+<br><br>
+<span class="official">
+Oficializado em: <strong id="officialDate"></strong>
+</span>
+        </p>
+
+        <div class="signatures">
+            <div class="sig">Titos Cuinha</div>
+            <div class="sig" id="girlSign"></div>
+        </div>
+
+        <button id="finalizeBtn">Continuar a caminhar</button>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+</body>
+</html>
