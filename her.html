@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para a Dilma ❤️</title>
+    <!-- Importar Fontes Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Pinyon+Script&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #c44569; /* Rosa Queimado elegante */
+            --secondary: #f8a5c2;
+            --bg: #fdf6f8;
+            --text: #2d3436;
+            --gold: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg);
+            /* Padrão sutil de papel */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url("https://www.transparenttextures.com/patterns/cream-paper.png");
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* Container Principal */
+        #app {
+            width: 100%;
+            max-width: 500px;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Progress Bar (Para ela saber que tem mais) */
+        .progress-container {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 4px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Cartões (Slides) */
+        .card {
+            position: absolute;
+            width: 90%;
+            max-width: 400px;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            /* Sombra suave e elegante */
+            box-shadow: 0 15px 35px rgba(196, 69, 105, 0.15);
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            opacity: 0;
+            transform: translateY(100px) scale(0.9);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        .card.prev {
+            opacity: 0;
+            transform: translateY(-100px) scale(0.95) rotate(-5deg);
+            pointer-events: none;
+        }
+
+        /* Tipografia */
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            letter-spacing: 1px;
+        }
+
+        .script-font {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .verse {
+            font-style: italic;
+            border-left: 3px solid var(--gold);
+            padding-left: 15px;
+            text-align: left;
+            color: #444;
+            font-size: 1rem;
+            background: #fcfcfc;
+            padding: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Botões */
+        .btn {
+            background: linear-gradient(45deg, var(--primary), #e66767);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(196, 69, 105, 0.3);
+            transition: transform 0.2s;
+            font-family: 'Quicksand', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: auto; /* Empurra para baixo */
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Sim/Não */
+        .choice-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            position: relative;
+            width: 100%;
+            justify-content: center;
+            height: 60px;
+        }
+
+        /* Certidão */
+        .certificate-wrapper {
+            border: 2px solid var(--gold);
+            padding: 5px; /* Double border effect outer */
+            position: relative;
+        }
+        
+        .certificate-inner {
+            border: 1px solid var(--gold);
+            padding: 20px;
+            background: #fffdf5;
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .sig-line {
+            border-top: 1px solid #333;
+            width: 90px;
+            padding-top: 5px;
+            font-family: 'Pinyon Script', cursive;
+            font-size: 1.2rem;
+        }
+
+        /* Floating Hearts Background */
+        .bg-heart {
+            position: absolute;
+            color: rgba(196, 69, 105, 0.08);
+            animation: float 15s infinite linear;
+            z-index: -1;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+        
+        /* Icon styling */
+        .icon-top {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="bg-hearts"></div>
+
+    <div id="app">
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <!-- Slide 1: Intro -->
+        <div class="card active" id="slide-1">
+            <i class="fas fa-book-open icon-top"></i>
+            <h1>Para a Dilma</h1>
+            <p>Há coisas que o coração guarda e que, às vezes, as palavras não conseguem expressar totalmente.</p>
+            <p>Mas hoje, decidi tentar.</p>
+            <button class="btn" onclick="nextSlide(1)">Ler com carinho</button>
+        </div>
+
+        <!-- Slide 2: A Beleza Única -->
+        <div class="card" id="slide-2">
+            <i class="fas fa-star icon-top"></i>
+            <h1>Única.</h1>
+            <p>Num mundo com biliões de pessoas, os meus olhos só procuram por ti.</p>
+            <p>Não é apenas a tua beleza exterior (que é deslumbrante), mas a luz que carregas, a forma como sorris e iluminas tudo à tua volta.</p>
+            <p class="highlight">Tu és a minha obra de arte favorita.</p>
+            <button class="btn" onclick="nextSlide(2)">Continuar</button>
+        </div>
+
+        <!-- Slide 3: O Versículo -->
+        <div class="card" id="slide-3">
+            <i class="fas fa-bible icon-top"></i>
+            <h1>Encontro Divino</h1>
+            <p>Sinto que a nossa história não é acaso, mas sim um plano maior.</p>
+            <div class="verse">
+                "Encontrei aquele que a minha alma ama. Segurei-o, e não o deixarei ir."
+                <br><br>
+                <small>- Cânticos 3:4</small>
+            </div>
+            <p style="margin-top: 20px;">A minha alma reconheceu a tua desde o primeiro instante.</p>
+            <button class="btn" onclick="nextSlide(3)">Amém ❤️</button>
+        </div>
+
+        <!-- Slide 4: A Paixão -->
+        <div class="card" id="slide-4">
+            <i class="fas fa-fire icon-top"></i>
+            <h1>Intensidade</h1>
+            <p>Sou apaixonado por cada detalhe teu.</p>
+            <p>Pela tua voz, pela tua força, e até pelas tuas manias. És importante para mim num nível que vai além da amizade, além do companheirismo.</p>
+            <p>És o meu porto seguro e a minha maior aventura.</p>
+            <button class="btn" onclick="nextSlide(4)">Mais...</button>
+        </div>
+
+        <!-- Slide 5: O Tempo (4 Anos) -->
+        <div class="card" id="slide-5">
+            <i class="fas fa-hourglass-half icon-top"></i>
+            <h1 class="script-font">4 Anos...</h1>
+            <p>Penso em ti há <span class="highlight">4 anos</span>.<br>
+            Te amo há <span class="highlight">4 anos</span>.<br>
+            Te acho linda há <span class="highlight">4 anos</span>.</p>
+            <p>Quero que sejas só minha há <span class="highlight">4 anos</span>... e a cada dia que passa, essa verdade aprofunda-se em mim.</p>
+            <button class="btn" onclick="nextSlide(5)">Continua</button>
+        </div>
+
+        <!-- Slide 6: Vulnerabilidade -->
+        <div class="card" id="slide-6">
+            <i class="fas fa-heart-crack icon-top"></i>
+            <h1>A Verdade</h1>
+            <p>Talvez algo não esteja perfeito em mim, talvez eu tenha falhas.</p>
+            <p>Mas sinto que preciso de ti mais do que nunca. Quero que saibas que cada momento contigo é precioso.</p>
+            <p>Tudo o que desejo é que possamos trilhar este caminho <strong>juntos</strong>, para sempre.</p>
+            <button class="btn" onclick="nextSlide(6)">A Pergunta...</button>
+        </div>
+
+        <!-- Slide 7: O Pedido -->
+        <div class="card" id="slide-7">
+            <i class="fas fa-ring icon-top" style="color: var(--gold);"></i>
+            <h1>Dilma Nhimbo,</h1>
+            <p style="font-size: 1.2rem;">Tu és a minha melhor parte.<br>Quero que sejas só minha, de verdade.</p>
+            
+            <h2 style="font-family: 'Pinyon Script', cursive; font-size: 2.5rem; color: var(--primary); margin: 20px 0;">Queres namorar comigo?</h2>
+            
+            <div class="choice-container">
+                <button class="btn" onclick="acceptProposal()">Sim, Aceito!</button>
+                <button class="btn" id="btn-no" style="background: #b2bec3; position: absolute; right: 20px; font-size: 0.8rem; padding: 14px 20px;">Não</button>
+            </div>
+        </div>
+
+        <!-- Slide 8: Certidão -->
+        <div class="card" id="slide-8" style="max-width: 480px;">
+            <div class="certificate-wrapper">
+                <div class="certificate-inner">
+                    <div style="font-family: 'Cinzel', serif; font-size: 1.5rem; text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 10px; margin-bottom: 15px;">Certidão de Namoro</div>
+                    <p style="font-size: 0.95rem; text-align: justify; margin-bottom: 15px; line-height: 1.6;">
+                        Este documento certifica oficialmente que <strong>Titos Cuinhane</strong> e <strong>Dilma Nhimbo</strong> uniram-se hoje no laço sagrado do amor. Comprometendo-se a semear respeito, paixão e felicidade eterna.
+                    </p>
+                    <p style="font-size: 0.85rem; color: #666; text-align: center;">Maputo, <span id="cert-date"></span></p>
+                    
+                    <div class="signatures">
+                        <div style="text-align: center;">
+                            <div class="sig-line">Titos</div>
+                            <span style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px;">O Namorado</span>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="sig-line" style="color: var(--primary);">Dilma</div>
+                            <span style="font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px;">A Namorada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: var(--primary);"><i class="fas fa-camera"></i> Tira print para guardarmos!</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Lógica dos Slides ---
+        let currentSlide = 1;
+        const totalSlides = 8;
+        const progressBar = document.getElementById('progress');
+
+        function updateProgress() {
+            const percentage = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+            progressBar.style.width = percentage + '%';
+        }
+
+        function nextSlide(current) {
+            const currentEl = document.getElementById(`slide-${current}`);
+            currentEl.classList.remove('active');
+            currentEl.classList.add('prev');
+            
+            currentSlide++;
+            const next = document.getElementById(`slide-${currentSlide}`);
+            if(next) {
+                next.classList.add('active');
+                updateProgress();
+            }
+        }
+
+        // --- Botão "Não" Fugitivo ---
+        const btnNo = document.getElementById('btn-no');
+        
+        const moveBtn = (e) => {
+            if(e) e.preventDefault();
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 200;
+            btnNo.style.transform = `translate(${x}px, ${y}px)`;
+        };
+
+        btnNo.addEventListener('mouseover', moveBtn);
+        btnNo.addEventListener('touchstart', moveBtn);
+        btnNo.addEventListener('click', moveBtn);
+
+        // --- Aceitar Pedido ---
+        function acceptProposal() {
+            // Data
+            const date = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('cert-date').innerText = date.toLocaleDateString('pt-PT', options);
+
+            // Confetti Explosion
+            createConfetti();
+
+            // Avançar
+            nextSlide(7);
+        }
+
+        // --- Confetti Effect ---
+        function createConfetti() {
+            const colors = ['#c44569', '#f8a5c2', '#d4af37', '#ffffff'];
+            
+            for (let i = 0; i < 150; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-20px';
+                conf.style.width = Math.random() * 12 + 5 + 'px';
+                conf.style.height = Math.random() * 12 + 5 + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                conf.style.zIndex = '9999';
+                
+                // Physics
+                const duration = Math.random() * 3 + 2;
+                conf.style.transition = `top ${duration}s ease-in, transform ${duration}s linear, opacity ${duration}s`;
+                
+                document.body.appendChild(conf);
+
+                // Trigger animation
+                setTimeout(() => {
+                    conf.style.top = '110vh';
+                    conf.style.transform = `rotate(${Math.random() * 720}deg) translateX(${Math.random() * 100 - 50}px)`;
+                    conf.style.opacity = '0';
+                }, 50);
+            }
+        }
+
+        // --- Floating Hearts Background ---
+        function createBgHearts() {
+            const container = document.getElementById('bg-hearts');
+            const hearts = ['❤️', '💖', '✨', '🌹'];
+            for(let i=0; i<20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.1;
+                container.appendChild(heart);
+            }
+        }
+        createBgHearts();
+
+    </script>
+</body>
+</html>
+
+
+
